@@ -154,26 +154,16 @@ ok "Конфиг /boot/grub/grub.cfg собран."
 grep -E "^menuentry '" /boot/grub/grub.cfg || true
 EOF
 
-# --- 4. Завершение и перезагрузка ---
-log "4/4. Готово."
-echo "Перед перезагрузкой проверь в BIOS (F2):"
+# --- 4. Завершение без перезагрузки ---
+log "4/4. Этапы установки GRUB завершены (перезагрузка отключена)."
+echo "Разделы оставлены смонтированными в $MNT_DIR, чтобы можно было сразу проверить вывод или доделать действия."
+echo "Когда решишь перезагрузиться вручную, выполни:"
+echo "  umount -R $MNT_DIR && reboot"
+echo
+echo "Перед загрузкой проверь в BIOS (F2):"
 echo "  - Secure Boot: Disabled"
 echo "  - Fast Boot: Disabled"
 echo "  - В Boot Order пункт GRUB выше Windows Boot Manager"
-echo
-
-read -r -p "Размонтировать $MNT_DIR и перезагрузить ноутбук сейчас? [y/N]: " ans
-case "${ans:-N}" in
-  [yY]|[yY][eE][sS])
-    umount -R "$MNT_DIR"
-    ok "Разделы размонтированы. Перезагружаемся..."
-    reboot
-    ;;
-  *)
-    ok "Перезагрузка отложена. Для выхода вручную выполни:"
-    echo "  umount -R $MNT_DIR && reboot"
-    ;;
-esac
 
 # Запасной вариант из Windows (cmd/PowerShell от администратора), если прошивка
 # HONOR всё равно игнорирует GRUB:
