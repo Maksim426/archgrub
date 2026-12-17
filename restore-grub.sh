@@ -1,1 +1,8 @@
-arch-chroot /mnt bash -c 'ls -la /etc/grub.d/; echo "---"; grep -vE "^\s*#|^\s*$" /etc/mkinitcpio.d/linux.preset; echo "---"; grep -n "menuentry" /boot/grub/grub.cfg'
+arch-chroot /mnt bash -c '
+  cat /etc/grub.d/15_uki
+  echo "--- 40_custom ---"
+  cat /etc/grub.d/40_custom
+  echo "--- mkinitcpio ---"
+  mkinitcpio -P
+  ls -lh /boot/EFI/Linux/
+'
